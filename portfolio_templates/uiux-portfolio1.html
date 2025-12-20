@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan - UI/UX Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #f5f5f5;
+            --color-surface: #ffffff;
+            --color-text-primary: #1a1a1a;
+            --color-text-secondary: #666666;
+            --color-text-muted: #999999;
+            --color-accent: #2c2c2c;
+            --color-border: #e0e0e0;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-primary);
+            background-color: var(--color-bg);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--color-surface);
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .logo {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: calc(80px + var(--spacing-xl)) var(--spacing-md) var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-greeting {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Work Section */
+        .work-section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .work-item {
+            background: var(--color-surface);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .work-item:nth-child(1) { animation-delay: 0.1s; }
+        .work-item:nth-child(2) { animation-delay: 0.2s; }
+        .work-item:nth-child(3) { animation-delay: 0.3s; }
+        .work-item:nth-child(4) { animation-delay: 0.4s; }
+        .work-item:nth-child(5) { animation-delay: 0.5s; }
+        .work-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .work-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .work-content {
+            padding: var(--spacing-md);
+        }
+
+        .work-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text-primary);
+        }
+
+        .work-description {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-bg);
+            color: var(--color-text-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 4px;
+        }
+
+        .about-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-text {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9375rem;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 4px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--color-text-primary);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: var(--spacing-md);
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: var(--spacing-sm);
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Alex Morgan</div>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-greeting">UI/UX Designer</div>
+            <h1 class="hero-title">Creating meaningful digital experiences</h1>
+            <p class="hero-description">
+                I'm a UI/UX designer focused on crafting intuitive interfaces and delightful user experiences. 
+                With a passion for clean design and thoughtful interactions, I help brands connect with their users through purposeful design.
+            </p>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="work-section">
+        <div class="section-header">
+            <h2 class="section-title">Selected Work</h2>
+        </div>
+        <div class="work-grid">
+            <div class="work-item" data-project="0">
+                <div class="work-image">E-commerce Platform</div>
+                <div class="work-content">
+                    <h3 class="work-title">E-commerce Redesign</h3>
+                    <p class="work-description">Complete redesign of an online retail platform focusing on conversion optimization and user flow improvements.</p>
+                    <div class="work-tags">
+                        <span class="tag">UI Design</span>
+                        <span class="tag">UX Research</span>
+                        <span class="tag">Prototyping</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item" data-project="1">
+                <div class="work-image">Mobile Banking App</div>
+                <div class="work-content">
+                    <h3 class="work-title">Mobile Banking</h3>
+                    <p class="work-description">Designed a secure and intuitive mobile banking experience with focus on accessibility and ease of use.</p>
+                    <div class="work-tags">
+                        <span class="tag">Mobile</span>
+                        <span class="tag">Fintech</span>
+                        <span class="tag">iOS/Android</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item" data-project="2">
+                <div class="work-image">SaaS Dashboard</div>
+                <div class="work-content">
+                    <h3 class="work-title">Analytics Dashboard</h3>
+                    <p class="work-description">Built a comprehensive data visualization dashboard for enterprise analytics with real-time insights.</p>
+                    <div class="work-tags">
+                        <span class="tag">Dashboard</span>
+                        <span class="tag">Data Viz</span>
+                        <span class="tag">Enterprise</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item" data-project="3">
+                <div class="work-image">Fitness Tracker</div>
+                <div class="work-content">
+                    <h3 class="work-title">Fitness App</h3>
+                    <p class="work-description">Designed a motivating fitness tracking app with personalized workout plans and progress tracking.</p>
+                    <div class="work-tags">
+                        <span class="tag">Mobile</span>
+                        <span class="tag">Health</span>
+                        <span class="tag">Wearables</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item" data-project="4">
+                <div class="work-image">Education Platform</div>
+                <div class="work-content">
+                    <h3 class="work-title">Learning Management</h3>
+                    <p class="work-description">Created an engaging learning platform connecting students and instructors with interactive course materials.</p>
+                    <div class="work-tags">
+                        <span class="tag">EdTech</span>
+                        <span class="tag">Web App</span>
+                        <span class="tag">Responsive</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-item" data-project="5">
+                <div class="work-image">Design System</div>
+                <div class="work-content">
+                    <h3 class="work-title">Component Library</h3>
+                    <p class="work-description">Developed a comprehensive design system and component library for consistent product experiences.</p>
+                    <div class="work-tags">
+                        <span class="tag">Design System</span>
+                        <span class="tag">Components</span>
+                        <span class="tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2 class="about-title">About Me</h2>
+            <p class="about-text">
+                I'm a UI/UX designer with over 6 years of experience creating digital products for startups and established companies. 
+                My approach combines user research, iterative design, and close collaboration with development teams to create 
+                experiences that are both beautiful and functional.
+            </p>
+            <p class="about-text">
+                I believe great design is invisible – it solves problems without drawing attention to itself. My work focuses on 
+                understanding user needs, simplifying complex workflows, and creating interfaces that feel natural and intuitive.
+            </p>
+            <p class="about-text">
+                When I'm not designing, you'll find me exploring new design tools, contributing to open-source design systems, 
+                or mentoring aspiring designers in the community.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2 class="contact-title">Let's work together</h2>
+        <p class="contact-text">
+            I'm currently available for freelance projects and full-time opportunities. 
+            If you have a project in mind or just want to chat about design, feel free to reach out.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:alex@example.com" class="contact-link">
+                <span>Email</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="contact-link">
+                <span>LinkedIn</span>
+            </a>
+            <a href="https://dribbble.com" target="_blank" class="contact-link">
+                <span>Dribbble</span>
+            </a>
+            <a href="https://behance.net" target="_blank" class="contact-link">
+                <span>Behance</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Alex Morgan. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Project data
+        const projects = [
+            {
+                title: "E-commerce Redesign",
+                description: "Complete redesign of an online retail platform focusing on conversion optimization and user flow improvements. The project involved extensive user research, A/B testing, and iterative design to create a seamless shopping experience.",
+                details: [
+                    "Increased conversion rate by 35%",
+                    "Reduced cart abandonment by 28%",
+                    "Improved mobile usability scores by 45%",
+                    "Conducted 50+ user interviews and usability tests"
+                ],
+                tags: ["UI Design", "UX Research", "Prototyping"]
+            },
+            {
+                title: "Mobile Banking",
+                description: "Designed a secure and intuitive mobile banking experience with focus on accessibility and ease of use. The app provides seamless account management, instant transfers, and bill payments with enterprise-grade security.",
+                details: [
+                    "Achieved 4.8 star rating on app stores",
+                    "Successfully onboarded 100K+ users in first quarter",
+                    "Met WCAG 2.1 AA accessibility standards",
+                    "Reduced customer support tickets by 40%"
+                ],
+                tags: ["Mobile", "Fintech", "iOS/Android"]
+            },
+            {
+                title: "Analytics Dashboard",
+                description: "Built a comprehensive data visualization dashboard for enterprise analytics with real-time insights. The platform enables teams to make data-driven decisions with customizable reports and interactive charts.",
+                details: [
+                    "Processed 1M+ data points in real-time",
+                    "Reduced report generation time by 60%",
+                    "Improved data comprehension scores by 50%",
+                    "Integrated with 15+ third-party data sources"
+                ],
+                tags: ["Dashboard", "Data Viz", "Enterprise"]
+            },
+            {
+                title: "Fitness App",
+                description: "Designed a motivating fitness tracking app with personalized workout plans and progress tracking. The app uses gamification and social features to keep users engaged and motivated.",
+                details: [
+                    "90% user retention after 3 months",
+                    "Average 4.5 workouts per user per week",
+                    "Integration with Apple Health and Google Fit",
+                    "Community features with 50K+ active users"
+                ],
+                tags: ["Mobile", "Health", "Wearables"]
+            },
+            {
+                title: "Learning Management",
+                description: "Created an engaging learning platform connecting students and instructors with interactive course materials. The platform supports video lessons, assignments, quizzes, and collaborative learning.",
+                details: [
+                    "Serves 200K+ students across 50 countries",
+                    "95% course completion rate",
+                    "Supports 20+ languages",
+                    "Accessible across desktop, tablet, and mobile"
+                ],
+                tags: ["EdTech", "Web App", "Responsive"]
+            },
+            {
+                title: "Component Library",
+                description: "Developed a comprehensive design system and component library for consistent product experiences. The system includes reusable components, design tokens, and detailed documentation.",
+                details: [
+                    "100+ documented components",
+                    "Reduced design-to-development time by 50%",
+                    "Adopted by 15+ product teams",
+                    "Regular updates with community contributions"
+                ],
+                tags: ["Design System", "Components", "Documentation"]
+            }
+        ];
+
+        // Work item click handlers
+        document.querySelectorAll('.work-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const projectIndex = this.dataset.project;
+                openModal(projectIndex);
+            });
+        });
+
+        function openModal(index) {
+            const project = projects[index];
+            const modal = document.getElementById('projectModal');
+            const modalBody = document.getElementById('modalBody');
+
+            modalBody.innerHTML = `
+                <div class="modal-image">${project.title}</div>
+                <h2 class="work-title">${project.title}</h2>
+                <p class="work-description">${project.description}</p>
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.125rem;">Key Achievements</h3>
+                <ul style="margin-bottom: 2rem; color: var(--color-text-secondary); line-height: 1.8;">
+                    ${project.details.map(detail => `<li>${detail}</li>`).join('')}
+                </ul>
+                <div class="work-tags">
+                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on background click
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.work-item, .about-content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load socialaccount %}
+
+{% block title %}Sign Up{% endblock title %}
+
+{% block content %}
+<section class="container" style="max-width: 500px; margin-top: 3rem; margin-bottom: 3rem;">
+    <h2 style="text-align: center; margin-bottom: 1.5rem;">Create Account</h2>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background: #ffebee; color: #c62828; padding: 10px; margin-bottom: 10px; border-radius: 4px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div id="js-error-message" style="display:none; background: #ffebee; color: #c62828; padding: 10px; margin-bottom: 10px; border-radius: 4px;"></div>
+
+    <form action="{% url 'signup' %}" method="post" id="signupForm">
+        {% csrf_token %}
+        
+        <label for="full_name">Full Name:</label>
+        <input type="text" id="full_name" name="full_name" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required style="width: 100%; padding: 10px; margin-bottom: 5px;">
+        
+        <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">
+            Must match: 8+ chars, 1 Uppercase, 1 Lowercase, 1 Number, 1 Special Char.
+        </p>
+
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" id="confirm_password" name="confirm_password" required style="width: 100%; padding: 10px; margin-bottom: 20px;">
+
+        <button type="submit" class="btn" style="width: 100%;">Sign Up</button>
+    </form>
+
+    <div style="text-align: center; margin: 20px 0;">
+        <span>OR</span>
+    </div>
+
+    <a href="{% provider_login_url 'google' %}" style="text-decoration: none; background-color: white; color: #333; border: 1px solid #ccc; width: 100%; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-sizing: border-box; font-size: 13.33px; font-family: Arial;">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="google">
+        Sign up with Google
+    </a>
+
+    <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a href="{% url 'login' %}">Log in</a>
+    </p>
+</section>
+
+<script>
+    document.getElementById('signupForm').addEventListener('submit', function(event) {
+        // ... (Keep your existing script logic exactly the same) ...
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        const errorBox = document.getElementById('js-error-message');
+        let errorMessage = "";
+        const hasUpperCase = /[A-Z]/.test(password);
+        const hasLowerCase = /[a-z]/.test(password);
+        const hasNumbers = /\d/.test(password);
+        const hasSpecial = /[^a-zA-Z0-9]/.test(password);
+        const isValidLength = password.length >= 8;
+
+        if (password !== confirmPassword) {
+            errorMessage = "Passwords do not match!";
+        } else if (!isValidLength) {
+            errorMessage = "Password must be at least 8 characters long.";
+        } else if (!hasUpperCase) {
+            errorMessage = "Password must contain at least one Uppercase letter (A-Z).";
+        } else if (!hasLowerCase) {
+            errorMessage = "Password must contain at least one Lowercase letter (a-z).";
+        } else if (!hasNumbers) {
+            errorMessage = "Password must contain at least one Number (0-9).";
+        } else if (!hasSpecial) {
+            errorMessage = "Password must contain at least one Special Character.";
+        }
+
+        if (errorMessage) {
+            event.preventDefault();
+            errorBox.style.display = 'block';
+            errorBox.innerText = errorMessage;
+            window.scrollTo(0, 0);
+        } else {
+            errorBox.style.display = 'none';
+        }
+    });
+</script>
+{% endblock content %}

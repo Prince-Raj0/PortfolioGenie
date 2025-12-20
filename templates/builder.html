@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Builder{% endblock title %}
+
+{% block content %}
+<style>
+    /* ... (Existing vars) ... */
+    :root {
+        --bg-form-body: #ffffff;
+        --text-form-main: #333333;
+        --bg-form-card: #f9f9f9;
+        --border-form-card: #e0e0e0;
+        --input-bg: #ffffff;
+        --input-border: #cccccc;
+        --input-text: #333333;
+    }
+
+    html[data-theme="dark"] {
+        --bg-form-body: #121212;
+        --text-form-main: #e0e0e0;
+        --bg-form-card: #1e1e1e;
+        --border-form-card: #333333;
+        --input-bg: #2c2c2c;
+        --input-border: #444444;
+        --input-text: #ffffff;
+    }
+
+    body { background-color: var(--bg-form-body); color: var(--text-form-main); }
+    .builder-container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    
+    .section-card { 
+        background: var(--bg-form-card); 
+        border-radius: 12px; 
+        padding: 30px; 
+        margin-bottom: 30px; 
+        border: 1px solid var(--border-form-card); 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .section-title { 
+        font-size: 1.5rem; 
+        color: var(--text-form-main); 
+        margin-bottom: 20px; 
+        border-bottom: 2px solid var(--border-form-card); 
+        padding-bottom: 10px; 
+    }
+    
+    label { font-weight: 600; margin-top: 20px; display: block; color: var(--text-form-main); margin-bottom: 8px; }
+    
+    .form-control { 
+        width: 100%; padding: 12px 15px; 
+        background-color: var(--input-bg); border: 1px solid var(--input-border); 
+        border-radius: 8px; font-size: 1rem; color: var(--input-text); 
+    }
+    .form-control:focus { border-color: var(--text-form-main); outline: none; }
+    
+    /* UPDATED BUTTON STYLE TO MATCH HOME PAGE */
+    .btn-create { 
+        background: var(--btn-primary) !important; 
+        color: var(--btn-text) !important; 
+        border: 1px solid var(--btn-primary) !important;
+        padding: 18px; 
+        font-size: 1.3rem; 
+        border-radius: 10px; 
+        cursor: pointer; 
+        width: 100%; 
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+    .btn-create:hover {
+        background: transparent !important;
+        color: var(--btn-primary) !important;
+    }
+
+    .helper-text { font-size: 0.9rem; color: #888; margin-bottom: 10px; font-style: italic;}
+</style>
+
+<div class="builder-container">
+    {% if current_template %}
+        <div style="background: var(--bg-form-card); border: 1px solid var(--btn-primary); color: var(--btn-primary); padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; display: inline-block;">
+            🎨 Template: {{ current_template.name }}
+        </div>
+    {% endif %}
+
+    <form method="post" id="portfolioForm">
+        {% csrf_token %}
+        <div class="section-card">
+            <h2 class="section-title">Personal Details</h2>
+            <label>Full Name *</label> {{ form.full_name }}
+            <label>Email *</label> {{ form.email }}
+            <label>Phone *</label> {{ form.phone }}
+            <label>Nationality *</label> {{ form.nationality }}
+            <label>Address *</label> {{ form.address }}
+            <label>Date of Birth *</label> {{ form.dob }}
+        </div>
+
+        {% if template_config.about %}
+        <div class="section-card">
+            <h2 class="section-title">Professional Summary</h2>
+            <label>About Me *</label> {{ form.about }}
+        </div>
+        {% endif %}
+
+        <div class="section-card">
+            <h2 class="section-title">Social Links</h2>
+            <p class="helper-text">Enter "NA" if you don't have these profiles.</p>
+            {% if template_config.linkedin %} <label>LinkedIn *</label> {{ form.linkedin }} {% endif %}
+            {% if template_config.github %} <label>GitHub *</label> {{ form.github }} {% endif %}
+            <label>Portfolio URL *</label> {{ form.portfolio }}
+            {% if template_config.twitter %} <label>Twitter/X *</label> {{ form.twitter }} {% endif %}
+            {% if template_config.instagram %} <label>Instagram *</label> {{ form.instagram }} {% endif %}
+            {% if template_config.behance %} <label>Behance *</label> {{ form.behance }} {% endif %}
+            {% if template_config.dribbble %} <label>Dribbble *</label> {{ form.dribbble }} {% endif %}
+        </div>
+
+        {% if template_config.education %}
+        <div class="section-card">
+            <h2 class="section-title">Education</h2>
+            <label>Degree *</label> {{ form.degree }}
+            <label>Field of Study *</label> {{ form.field_of_study }}
+            <label>Institution *</label> {{ form.institution }}
+            <label>Graduation Year *</label> {{ form.graduation_year }}
+            <label>GPA *</label> {{ form.gpa }}
+        </div>
+        {% endif %}
+
+        {% if template_config.experience %}
+        <div class="section-card">
+            <h2 class="section-title">Experience</h2>
+            <label>Job Title *</label> {{ form.job_title }}
+            <label>Company *</label> {{ form.company }}
+            <label>Dates *</label> {{ form.employment_dates }}
+            <label>Responsibilities *</label> {{ form.responsibilities }}
+            <hr style="border-top:1px dashed var(--border-form-card); margin: 20px 0;">
+            <p class="helper-text">Secondary Job (Enter NA if none)</p>
+            <label>Job Title 2 *</label> {{ form.job_title_1 }}
+            <label>Company 2 *</label> {{ form.company_1 }}
+            <label>Dates 2 *</label> {{ form.employment_dates_1 }}
+            <label>Responsibilities 2 *</label> {{ form.responsibilities_1 }}
+        </div>
+        {% endif %}
+
+        {% if template_config.skills %}
+        <div class="section-card">
+            <h2 class="section-title">Skills & Projects</h2>
+            <label>Technical Skills *</label> {{ form.technical_skills }}
+            <label>Soft Skills *</label> {{ form.soft_skills }}
+            {% if template_config.projects %}
+            <hr style="border-top:1px dashed var(--border-form-card); margin: 20px 0;">
+            <label>Project Title *</label> {{ form.project_title }}
+            <label>Description *</label> {{ form.project_description }}
+            <label>Tech Stack *</label> {{ form.technologies_used }}
+            <label>Link *</label> {{ form.project_url }}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if template_config.gallery %}
+        <div class="section-card" style="border-left: 5px solid var(--btn-primary);">
+            <h2 class="section-title">Gallery</h2>
+            <p class="helper-text">Paste direct URLs to images. Enter "NA" if not applicable.</p>
+            <label>Image URL 1 *</label> {{ form.gallery_img_1 }}
+            <label>Image URL 2 *</label> {{ form.gallery_img_2 }}
+            <label>Image URL 3 *</label> {{ form.gallery_img_3 }}
+            <label>Image URL 4 *</label> {{ form.gallery_img_4 }}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn-create">✨ Create My Portfolio</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputs = document.querySelectorAll("input, textarea, select");
+        inputs.forEach(input => {
+            if (input.offsetParent !== null) { 
+                input.required = true;
+            } else {
+                input.required = false; 
+            }
+        });
+    });
+</script>
+{% endblock %}

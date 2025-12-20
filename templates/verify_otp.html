@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Verify OTP{% endblock title %}
+
+{% block content %}
+<section class="container" style="max-width: 500px; margin-top: 3rem;">
+    <h2 style="text-align: center;">Verify Email</h2>
+    <p style="text-align: center; margin-bottom: 20px;">We have sent a 6-digit code to your email.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background: #ffebee; color: #c62828; padding: 10px; margin-bottom: 10px; border-radius: 4px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form action="{% url 'verify_otp' %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="123456" maxlength="6" 
+               style="width: 100%; padding: 15px; font-size: 1.5rem; text-align: center; letter-spacing: 5px; margin-bottom: 20px;" required>
+
+        <button type="submit" class="btn" style="width: 100%;">Verify & Create Account</button>
+    </form>
+</section>
+{% endblock content %}

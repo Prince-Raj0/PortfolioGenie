@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile{% endblock title %}
+
+{% block content %}
+<style>
+    /* ... (Keep existing variables, they are fine) ... */
+    :root {
+        --bg-body: #f4f7f6;
+        --text-main: #333333;
+        --bg-card: #ffffff;
+        --border-card: #e0e0e0;
+        --input-bg: #f9f9f9;
+        --input-border: #cccccc;
+        --input-text: #333333;
+        --shadow-card: 0 4px 6px rgba(0,0,0,0.1);
+        --text-muted: #666666;
+    }
+
+    html[data-theme="dark"] {
+        --bg-body: #121212;
+        --text-main: #e0e0e0;
+        --bg-card: #1e1e1e;
+        --border-card: #333333;
+        --input-bg: #2c2c2c;
+        --input-border: #444444;
+        --input-text: #ffffff;
+        --shadow-card: 0 4px 6px rgba(0,0,0,0.4);
+        --text-muted: #aaaaaa;
+    }
+
+    body { background-color: var(--bg-body); color: var(--text-main); transition: background 0.3s, color 0.3s; }
+    
+    .dashboard-container { margin-top: 3rem; margin-bottom: 3rem; }
+    .dashboard-title { margin-bottom: 2rem; color: var(--text-main); }
+    .dashboard-grid { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .dashboard-card { flex: 1; min-width: 300px; background: var(--bg-card); padding: 2rem; border-radius: 12px; box-shadow: var(--shadow-card); border: 1px solid var(--border-card); }
+    .card-title { margin-bottom: 1.5rem; color: var(--text-main); border-bottom: 2px solid var(--border-card); padding-bottom: 10px; }
+    
+    label { color: var(--text-main); font-weight: 600; margin-bottom: 5px; display: block; }
+    .profile-input { width: 100%; padding: 12px; margin-bottom: 15px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; color: var(--input-text); }
+    .profile-input:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .status-box { background: rgba(34, 197, 94, 0.1); padding: 1.5rem; border-radius: 8px; border-left: 5px solid #22c55e; }
+    .status-name { color: #166534; margin: 0; }
+    html[data-theme="dark"] .status-name { color: #4ade80; }
+    .status-text { color: var(--text-main); font-size: 0.9rem; margin-top: 0.5rem; }
+
+    .empty-state { text-align: center; padding: 2rem; border: 2px dashed var(--border-card); border-radius: 8px; }
+    .empty-text { margin-bottom: 1rem; color: var(--text-muted); }
+    hr { border: 0; border-top: 1px solid var(--border-card); margin: 2rem 0; }
+</style>
+
+<section class="container dashboard-container">
+    <h1 class="dashboard-title">My Dashboard</h1>
+
+    <div class="dashboard-grid">
+        
+        <div class="dashboard-card">
+            <h2 class="card-title">Account Settings</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="update_profile" value="true">
+                
+                <label>Username</label>
+                <input type="text" value="{{ user.username }}" disabled class="profile-input">
+                
+                <label>First Name</label>
+                <input type="text" name="first_name" value="{{ user.first_name }}" class="profile-input">
+                
+                <label>Last Name</label>
+                <input type="text" name="last_name" value="{{ user.last_name }}" class="profile-input">
+                
+                <label>Email</label>
+                <input type="email" name="email" value="{{ user.email }}" class="profile-input">
+                
+                <button type="submit" class="btn" style="width: 100%;">Update Info</button>
+            </form>
+
+            <hr>
+            <a href="{% url 'password_reset' %}" style="color: var(--text-main); text-decoration: underline;">Change Password</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h2 class="card-title">My Portfolio</h2>
+
+            {% if user_resume %}
+                <div class="status-box">
+                    <h3 class="status-name">{{ user_resume.full_name }}</h3>
+                    <p class="status-text">Status: <strong>Active</strong></p>
+                    
+                    <div style="margin-top: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="{% url 'resume_view' %}" class="btn" target="_blank">View Live</a>
+                        <a href="{% url 'builder' %}" class="btn">Edit Portfolio</a>
+                        <a href="{% url 'download_portfolio' %}" class="btn">📥 Download Code</a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p class="empty-text">You haven't created a portfolio yet.</p>
+                    <a href="{% url 'select_template' %}" class="btn">Create Now</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

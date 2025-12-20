@@ -1,0 +1,248 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %}{% endblock title %} - Portfolio App</title>
+
+   <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            /* Light Mode */
+            --bg-body: #ffffff;
+            --text-main: #000000;
+            --bg-secondary: #f7f7f9;
+            --bg-card: #ffffff;
+            --border-color: #cccccc;
+            --text-muted: #555555;
+
+            /* GLOBAL BUTTON VARIABLES (Home Page Style) */
+            --btn-primary: #000000;  /* Black Background */
+            --btn-text: #ffffff;     /* White Text */
+
+            /* Navbar Variables */
+            --bg-nav: #ffffff;
+            --text-nav: #000000;
+            --bg-mobile-menu: #ffffff;
+        }
+
+        /* Dark Mode */
+        html[data-theme="dark"] {
+            --bg-body: #1f1f1f !important;
+            --text-main: #ffffff !important;
+            --bg-secondary: #2f2f2f !important;
+            --bg-card: #2f2f2f !important;
+            --border-color: #444444 !important;
+            --text-muted: #bbbbbb !important;
+
+            /* Button Inversion for Dark Mode */
+            --btn-primary: #ffffff !important; /* White Background */
+            --btn-text: #1f1f1f !important;    /* Black Text */
+
+            --bg-nav: #2f2f2f !important;
+            --text-nav: #ffffff !important;
+            --bg-mobile-menu: #2f2f2f !important;
+        }
+
+        /* --- 2. GLOBAL BUTTON STYLING (The Fix) --- */
+        /* This forces all buttons with class 'btn' or 'btn-primary' to look like the home page */
+        .btn, .btn-primary, button[type="submit"] {
+            background-color: var(--btn-primary) !important;
+            color: var(--btn-text) !important;
+            border: 1px solid var(--btn-primary) !important;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Hover Effect: Transparent bg with colored text border */
+        .btn:hover, .btn-primary:hover, button[type="submit"]:hover {
+            background-color: transparent !important;
+            color: var(--btn-primary) !important;
+        }
+
+        /* --- 3. FORCE ELEMENTS TO USE VARIABLES --- */
+        body {
+            background-color: var(--bg-body) !important;
+            color: var(--text-main) !important;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header, .navbar, .features-grid div, .step, .review, .reviews, .how-to-use, footer,
+        .personal-info-section, .education-info-section {
+            background-color: var(--bg-secondary) !important;
+            color: var(--text-main) !important;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar a, .navbar span, .navbar-items li a {
+            color: var(--text-nav) !important;
+        }
+
+        /* --- MOBILE MENU FIX --- */
+        @media (max-width: 768px) {
+            .mob-menu {
+                background-color: var(--bg-mobile-menu) !important;
+            }
+            .mob-menu ul li, .mob-menu a {
+                color: var(--text-nav) !important;
+            }
+            html[data-theme="dark"] .mob-menu-icon,
+            html[data-theme="dark"] .mob-menu-close-icon {
+                filter: invert(1);
+            }
+        }
+
+        /* --- NAV BUTTON STYLING --- */
+        .theme-btn-inline {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            cursor: pointer;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+        }
+
+        #icon-sun { display: none !important; }
+        #icon-moon { display: block !important; }
+        html[data-theme="dark"] #icon-sun { display: block !important; }
+        html[data-theme="dark"] #icon-moon { display: none !important; }
+    </style>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <span><strong><a href="{% url 'home' %}">PortfolioGenie</a></strong></span>
+
+            <ul class="navbar-items">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a target="_blank" href="https://github.com/Prince-Raj0/PortfolioGenie">About</a></li>
+
+                <li><a href="{% url 'select_template' %}">Build your Portfolio</a></li>
+
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">Profile</a></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                {% endif %}
+
+                <li>
+                    <button class="theme-btn-inline" onclick="toggleTheme()" aria-label="Toggle Theme">
+                        <svg id="icon-moon" width="24" height="24" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+
+                        <svg id="icon-sun" width="24" height="24" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="mob-menu-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="28"><path d="M1 0h5a1 1 0 1 1 0 2H1a1 1 0 1 1 0-2zm7 8h5a1 1 0 0 1 0 2H8a1 1 0 1 1 0-2zM1 4h12a1 1 0 0 1 0 2H1a1 1 0 1 1 0-2z"></path></svg>
+            </div>
+            <div class="mob-menu-close-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="28" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
+            </div>
+        </nav>
+
+        <div class='mob-menu'>
+            <ul class="container">
+                <a href="{% url 'home' %}"><li>Home</li></a>
+
+                <a href="{% url 'select_template' %}"><li>Build your Portfolio</li></a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}"><li>Profile</li></a>
+                    <a href="{% url 'logout' %}"><li>Logout</li></a>
+                {% else %}
+                    <a href="{% url 'login' %}"><li>Login</li></a>
+                    <a href="{% url 'signup' %}"><li>Sign Up</li></a>
+                {% endif %}
+
+                <li>
+                    <button class="theme-btn-inline" onclick="toggleTheme()" style="width: 100%; justify-content: flex-start; gap: 10px; font-size: 16px;">
+                        <span>Switch Theme</span>
+                        <span id="mob-moon" style="display:inline;">🌙</span>
+                        <span id="mob-sun" style="display:none;">☀️</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>PortfolioGenie</h2>
+            </div>
+            <div>
+                <ul>
+                    <li><a href="{% url 'select_template' %}">Build your Portfolio</a></li>
+                    <li><a target="_blank" href="https://github.com/Prince-Raj0">Other products</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><a target="_blank" href="https://github.com/Prince-Raj0/PortfolioGenie">About</a></li>
+                    <li><a target="_blank" href="https://prince-raj0.github.io/portfolio/#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            const mobMoon = document.getElementById('mob-moon');
+            const mobSun = document.getElementById('mob-sun');
+            if (mobMoon && mobSun) {
+                if (newTheme === 'dark') {
+                    mobMoon.style.display = 'none';
+                    mobSun.style.display = 'inline';
+                } else {
+                    mobMoon.style.display = 'inline';
+                    mobSun.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

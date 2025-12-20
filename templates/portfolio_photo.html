@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ personal_info.full_name }} - Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+        /* --- PHOTOGRAPHY PORTFOLIO SPECIFIC STYLES --- */
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .photo-hero {
+            padding: 10vh 20px;
+        }
+        .photo-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .photo-hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Gallery Grid */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive Grid */
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background-color: #f0f0f0; /* Placeholder color */
+            aspect-ratio: 1 / 1;       /* Perfect Square */
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Contact / Footer */
+        .photo-footer {
+            padding: 50px 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+        }
+        .social-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-body);
+        }
+    </style>
+</head>
+<body>
+
+    <nav style="padding: 20px;">
+        <a href="{% url 'home' %}" style="font-weight:bold; font-size:1.2rem;">HOME</a>
+    </nav>
+
+    <section class="photo-hero">
+        <h1>{{ personal_info.full_name }}</h1>
+        <p>Visual Artist & Photographer based in {{ personal_info.nationality|default:"the world" }}</p>
+    </section>
+
+    <section class="gallery-container">
+        {% if personal_info.gallery_img_1 %}
+        <div class="gallery-item">
+            <img src="{{ personal_info.gallery_img_1 }}" alt="Gallery Image 1" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+
+        {% if personal_info.gallery_img_2 %}
+        <div class="gallery-item">
+            <img src="{{ personal_info.gallery_img_2 }}" alt="Gallery Image 2" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+
+        {% if personal_info.gallery_img_3 %}
+        <div class="gallery-item">
+            <img src="{{ personal_info.gallery_img_3 }}" alt="Gallery Image 3" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+
+        {% if personal_info.gallery_img_4 %}
+        <div class="gallery-item">
+            <img src="{{ personal_info.gallery_img_4 }}" alt="Gallery Image 4" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+        
+        {% if not personal_info.gallery_img_1 %}
+        <div class="gallery-item" style="display:flex; align-items:center; justify-content:center; color:#888;">
+            <p>No images uploaded</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <footer class="photo-footer">
+        <h3>Let's work together</h3>
+        <p>{{ personal_info.email }}</p>
+        
+        {% if personal_info.social_link %}
+            <a href="{{ personal_info.social_link }}" target="_blank" class="social-btn">View Instagram / Behance</a>
+        {% endif %}
+    </footer>
+
+</body>
+</html>

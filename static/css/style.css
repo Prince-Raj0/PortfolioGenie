@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* --- 1. THEME VARIABLES (Default Light) --- */
+:root {
+    --bg-body: #ffffff;
+    --text-main: #000000;
+    --bg-secondary: #f7f7f9;
+    --bg-card: #ffffff;
+    --border-color: #cccccc;
+    --text-muted: #555555;
+
+    --btn-primary: #000000;
+    --btn-text: #ffffff;
+}
+
+/* --- 2. DARK MODE OVERRIDES --- */
+html[data-theme="dark"] {
+    /* FIRST BLACK: Main Background (Pure Black) */
+    --bg-body: #000000 !important;
+
+    /* SECOND BLACK: Header, Footer, and Inputs (#121212) */
+    --bg-secondary: #121212 !important;
+    --bg-card: #121212 !important;
+
+    /* Text Colors */
+    --text-main: #ffffff !important;    /* Pure White */
+    --border-color: #333333 !important;
+    --text-muted: #aaaaaa !important;
+
+    --btn-primary: #ffffff !important;
+    --btn-text: #000000 !important;
+}
+
+/* --- 3. GLOBAL RESET --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+a { text-decoration: none; color: var(--text-main); }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; }
+
+/* --- 4. TOP SECTION (Header) --- */
+header {
+    background-color: var(--bg-secondary) !important;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.container { max-width: 1024px; margin: auto; width: 100%; }
+.navbar-items { display: flex; gap: 20px; align-items: center; }
+
+/* Force Nav Links White in Dark Mode */
+html[data-theme="dark"] .navbar a { color: #ffffff !important; }
+
+/* --- 5. MIDDLE SECTIONS (First Black) --- */
+/* Forces these cards to be Pure Black (#000000) */
+.features-grid div,
+.step,
+.review,
+.personal-info-section,
+.education-info-section,
+.work-experience-info-section,
+.skills-info-section div,
+.project-info-section,
+.certification-info-section,
+.how-to-use,
+.reviews {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main);
+    padding: 1.5em;
+    border-radius: 10px;
+    margin-bottom: 1.5em;
+    border: 1px solid var(--border-color);
+}
+
+section { padding: 3rem 0; }
+.hero h1 { font-size: 4em; text-align: center; }
+.hero p, .hero a { text-align: center; display: block; margin: 20px auto; width: fit-content;}
+
+/* --- 6. FORM CONTENT --- */
+input, textarea, select {
+    width: 100%; padding: 10px; margin-bottom: 15px;
+    background-color: var(--bg-card) !important; /* #121212 */
+    color: var(--text-main) !important; /* White Text */
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+label { display: block; margin-bottom: 5px; color: var(--text-muted); }
+::placeholder { color: #888; }
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #ffffff;
+}
+
+/* --- 7. BOTTOM SECTION (Footer) --- */
+footer {
+    background-color: var(--bg-secondary) !important;
+    padding: 3em 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+.footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* Force Footer Text White */
+html[data-theme="dark"] footer h1,
+html[data-theme="dark"] footer h2,
+html[data-theme="dark"] footer h3,
+html[data-theme="dark"] footer p,
+html[data-theme="dark"] footer a,
+html[data-theme="dark"] footer li {
+    color: #ffffff !important;
+}
+
+/* --- 8. MOBILE MENU --- */
+.mob-menu {
+    background: var(--bg-secondary);
+    display: none; padding: 2em; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100vh; z-index: 1000;
+}
+.mob-menu-icon svg, .mob-menu-close-icon svg { fill: var(--text-main); }
+.mob-menu-icon, .mob-menu-close-icon { display: none; cursor: pointer; }
+
+@media (max-width: 700px) {
+    .navbar-items { display: none; }
+    .mob-menu-icon { display: block; }
+    .footer-content { grid-template-columns: 1fr; }
+}
+
+/* --- 9. ICON COLOR FIX (NEW) --- */
+/* This forces images/icons inside steps and features to turn WHITE in dark mode */
+html[data-theme="dark"] .step img,
+html[data-theme="dark"] .features-grid img,
+html[data-theme="dark"] .how-to-use img {
+    filter: brightness(0) invert(1); /* Magic filter: turns black pixels white */
+}
+
+/* In case you are using SVGs directly */
+html[data-theme="dark"] .step svg,
+html[data-theme="dark"] .features-grid svg {
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+/* =========================================
+   STEP 1: PORTFOLIO SELECTION GRID STYLES
+   ========================================= */
+
+.portfolio-selection {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+/* Card Container */
+.template-card {
+    background-color: var(--bg-card) !important; /* Enforce theme bg */
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    position: relative;
+}
+
+.template-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Placeholder for Image (will be blank as requested for now) */
+.card-preview {
+    height: 180px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .card-preview {
+    background-color: #2c2c2c; /* Dark mode placeholder */
+    color: #aaa;
+}
+
+/* Card Content */
+.card-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-tag {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    width: fit-content;
+}
+
+.template-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.template-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+/* Action Buttons */
+.card-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two buttons side by side */
+    gap: 10px;
+}
+
+/* Guest Button (Full Width) */
+.card-actions.guest-mode {
+    grid-template-columns: 1fr;
+}
+
+.btn-outline {
+    padding: 10px;
+    border: 1px solid var(--text-main);
+    background: transparent;
+    color: var(--text-main);
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline:hover {
+    background-color: var(--bg-secondary);
+}
+
+.btn-fill {
+    padding: 10px;
+    background-color: var(--btn-primary);
+    color: var(--btn-text);
+    text-align: center;
+    border: 1px solid var(--btn-primary);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-fill:hover {
+    opacity: 0.9;
+}
