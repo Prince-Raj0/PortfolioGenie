@@ -181,8 +181,8 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
-EMAIL_HOST_USER = 'portfoliogenie259@gmail.com'
-EMAIL_HOST_PASSWORD = 'imbg vuwy ftmv cxlb'
+EMAIL_HOST_USER = 'abs@gmail.com'
+EMAIL_HOST_PASSWORD = 'guhu uhih njhk yfyb'
 
 # --- GOOGLE PROVIDER SETTINGS ---
 SOCIALACCOUNT_PROVIDERS = {
